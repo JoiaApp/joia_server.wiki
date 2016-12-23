@@ -124,7 +124,7 @@ Response:
 
 ```[{"business":null,"created_at":"2016-12-11T07:36:55Z","id":1,"personal":null,"phrase":"I laughed today when...","updated_at":"2016-12-11T07:36:55Z"}, etc.]```
 
-##Response:
+##Responses:
 
 ###Publish:
 
