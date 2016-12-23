@@ -5,8 +5,11 @@ For these examples, use `curl`, instead of setting `_srv_session` w/ every reque
 ##Users:
 #Login (Unauthenticated):
 Request:
+
 ```curl -v -X POST -H "Content-Type: application/json" -d '{"email":"alexandrine.boyer@example.net", "password":"secret"}' localhost:3000/users/login.json```
+
 Response:
+
 ```Set-Cookie: _srv_session=BAh7BzoMdXNlcl9pZGkhSSIPc2Vzc2lvbl9pZAY6BkVUSSIlMjEwZjA5MzVjYTQxZDMwYzA0NjE4YTBjMGQyNDllZDMGOwZU--3b40767d81b3b49b8829c5d32cabd5499efc0616; path=/; HttpOnly
 {"birthday":null,"created_at":"2016-12-22T04:47:57Z","email":"alexandrine.boyer@example.net","id":28,"image":"[Base 64 PNG]"}```
 
