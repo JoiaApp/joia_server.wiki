@@ -3,7 +3,7 @@
 For these examples, use `curl`, instead of setting `_srv_session` w/ every request, you can write to a cookie file w/ `-c [file]` and read from it on subsequent requests w/ `-b [file]` if it is an authenticated endpoint.  Note, there is no concept of "authorization" ... yet. In other words, a user could in theory, modify another user’s attributes if they knew how to craft the call to the API.
 
 ##Users:
-#Login (Unauthenticated):
+###Login (Unauthenticated):
 Request:
 
 ```curl -v -X POST -H "Content-Type: application/json" -d '{"email":"alexandrine.boyer@example.net", "password":"secret"}' localhost:3000/users/login.json```
@@ -15,19 +15,19 @@ Response:
 
 ⚠️ Note that the Base64 encoded PNG avatar image may or may not have line breaks in it.  As such, take care when decoding to either strip invalid Base64 chars or set decode option to ignore invalid chars.
 
-#Create (Unauthenticated):
+###Create (Unauthenticated):
 
 Request:
 
 ```curl -c cookies.txt -X POST -H "Content-Type: application/json" -d '{"user":{"email":"jonny.bench@yahoo.com", "name":"Johny Bench", "password":"secret"}}' localhost:3000/users.json```
 
-#Get:
+###Get:
 
 Request:
 
 ```curl -b cookies.txt -H "Content-Type: application/json" localhost:3000/users/28.json```
 
-#Update:
+###Update:
 
 Request:
 
@@ -41,7 +41,7 @@ Response:
 
 Same as others, but updated attributes will be reflected in the returned response.
 
-#User Group Membership:
+###User Group Membership:
 
 Request:
 
@@ -53,7 +53,7 @@ Response:
 
 ##Groups:
 
-#Create (Unauthorized):
+###Create (Unauthorized):
 
 Request:
 
@@ -63,7 +63,7 @@ Response:
 
 ```{"business_id":null,"created_at":"2016-12-22T04:55:00Z","guid":"15cde0f0","id":21,"name":"New Group !!","owner_id":null,"password":"583","personal":null,"updated_at":"2016-12-22T04:55:00Z"}```
 
-#Update:
+###Update:
 
 Request:
 
@@ -73,7 +73,7 @@ Response:
 
 ```{"business_id":null,"created_at":"2016-12-22T04:55:00Z","guid":"15cde0f0","id":21,"name":"Renaming Group","owner_id":null,"password":"583","personal":null,"updated_at":"2016-12-22T05:06:25Z"}```
 
-#Join:
+###Join:
 
 Request:
 
@@ -83,7 +83,7 @@ Response:
 
 ```{"business_id":null,"created_at":"2016-12-22T04:47:57Z","guid":"c4364efd","id":20,"name":"Effertz Family \uf46a (demo)","owner_id":null,"password":"965","personal":null,"updated_at":"2016-12-22T04:47:57Z"}```
 
-#Invite:
+###Invite:
 
 Request:
 
@@ -92,7 +92,7 @@ Request:
 Response:
 204 No Content
 
-#Get (Unauthorized):
+###Get (Unauthorized):
 
 Request:
 
@@ -102,7 +102,7 @@ Response:
 
 ```{"business_id":null,"created_at":"2016-12-22T04:47:57Z","guid":"c4364efd","id":20,"name":"Effertz Family \uf46a (demo)","owner_id":null,"password":"965","personal":null,"updated_at":"2016-12-22T04:47:57Z"}```
 
-#Group Members:
+###Group Members:
 
 Request:
 
@@ -112,7 +112,7 @@ Response:
 
 ```[{user object}, etc.]```
 
-#Prompts:
+###Prompts:
 
 Get All (Unauthorized):
 
@@ -126,7 +126,7 @@ Response:
 
 ##Response:
 
-#Publish:
+###Publish:
 
 Request:
 
@@ -138,7 +138,7 @@ Response:
 
 ##Mentions:
 
-#Publish:
+###Publish:
 
 Request:
 
