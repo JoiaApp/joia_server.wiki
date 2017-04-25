@@ -6,22 +6,24 @@ For these examples, use `curl`, instead of setting `_srv_session` w/ every reque
 ### Login (Unauthenticated):
 Request:
 
-```curl -v -X POST -H "Content-Type: application/json" -d '{"email":"alexandrine.boyer@example.net", "password":"secret"}' localhost:3000/users/login.json```
+`curl -v -X POST -H "Content-Type: application/json" -d '{"email":"alexandrine.boyer@example.net", "password":"secret"}' localhost:3000/users/login.json`
 
 Response:
 
-```Set-Cookie: _srv_session=BAh7BzoMdXNlcl9pZGkhSSIPc2Vzc2lvbl9pZAY6BkVUSSIlMjEwZjA5MzVjYTQxZDMwYzA0NjE4YTBjMGQyNDllZDMGOwZU--3b40767d81b3b49b8829c5d32cabd5499efc0616; path=/; HttpOnly
-{"birthday":null,"created_at":"2016-12-22T04:47:57Z","email":"alexandrine.boyer@example.net","id":28,"image":"[Base 64 PNG]"}```
+```
+Set-Cookie: _srv_session=BAh7BzoMdXNlcl9pZGkhSSIPc2Vzc2lvbl9pZAY6BkVUSSIlMjEwZjA5MzVjYTQxZDMwYzA0NjE4YTBjMGQyNDllZDMGOwZU--3b40767d81b3b49b8829c5d32cabd5499efc0616; path=/; HttpOnly
+{"birthday":null,"created_at":"2016-12-22T04:47:57Z","email":"alexandrine.boyer@example.net","id":28,"image":"[Base 64 PNG]"}
+```
 
 ⚠️ Note that the Base64 encoded PNG avatar image may or may not have line breaks in it.  As such, take care when decoding to either strip invalid Base64 chars or set decode option to ignore invalid chars.
 
-###Create (Unauthenticated):
+### Create (Unauthenticated):
 
 Request:
 
 ```curl -c cookies.txt -X POST -H "Content-Type: application/json" -d '{"user":{"email":"jonny.bench@yahoo.com", "name":"Johny Bench", "password":"secret"}}' localhost:3000/users.json```
 
-###Get:
+### Get:
 
 Request:
 
