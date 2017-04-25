@@ -1,9 +1,9 @@
-#API
+# API
 
 For these examples, use `curl`, instead of setting `_srv_session` w/ every request, you can write to a cookie file w/ `-c [file]` and read from it on subsequent requests w/ `-b [file]` if it is an authenticated endpoint.  Note, there is no concept of "authorization" ... yet. In other words, a user could in theory, modify another user’s attributes if they knew how to craft the call to the API.
 
-##Users:
-###Login (Unauthenticated):
+## Users:
+### Login (Unauthenticated):
 Request:
 
 ```curl -v -X POST -H "Content-Type: application/json" -d '{"email":"alexandrine.boyer@example.net", "password":"secret"}' localhost:3000/users/login.json```
