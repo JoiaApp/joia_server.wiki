@@ -29,124 +29,144 @@ Request:
 
 ```curl -b cookies.txt -H "Content-Type: application/json" localhost:3000/users/28.json```
 
-###Update:
+### Update:
 
 Request:
 
-```curl -b cookies.txt -X PUT -H "Content-Type: application/json" -d '{"email":"alexandrine.boyer@gmail.com"}' localhost:3000/users```
+`curl -b cookies.txt -X PUT -H "Content-Type: application/json" -d '{"email":"alexandrine.boyer@gmail.com"}' localhost:3000/users`
 
 OR
 
-```curl -b cookies.txt -X PUT -H "Content-Type: application/json" -d '{"user":{"email":"alexandrine.boyer@gmail.com"}}' localhost:3000/users```
+`curl -b cookies.txt -X PUT -H "Content-Type: application/json" -d '{"user":{"email":"alexandrine.boyer@gmail.com"}}' localhost:3000/users`
 
 Response:
 
 Same as others, but updated attributes will be reflected in the returned response.
 
-###User Group Membership:
+### User Group Membership:
 
 Request:
 
-```curl -b cookies.txt --H "Content-Type: application/json" localhost:3000/users/28/groups.json```
+`curl -b cookies.txt --H "Content-Type: application/json" localhost:3000/users/28/groups.json`
 
 Response:
 
-```[{"business_id":null,"created_at":"2016-12-22T04:47:57Z","guid":"c4364efd","id":20,"name":"Effertz Family \uf46a (demo)","owner_id":null,"password":"965","personal":null,"updated_at":"2016-12-22T04:47:57Z"}]```
+```
+[{"business_id":null,"created_at":"2016-12-22T04:47:57Z","guid":"c4364efd","id":20,"name":"Effertz Family \uf46a (demo)","owner_id":null,"password":"965","personal":null,"updated_at":"2016-12-22T04:47:57Z"}]
+```
 
-##Groups:
+## Groups:
 
-###Create (Unauthorized):
+### Create (Unauthorized):
 
 Request:
 
-```curl -b cookies.txt -X POST -H "Content-Type: application/json" -d '{"group":{"name":"New Group !!"}}' localhost:3000/groups.json```
+`curl -b cookies.txt -X POST -H "Content-Type: application/json" -d '{"group":{"name":"New Group !!"}}' localhost:3000/groups.json`
 
 Response:
 
-```{"business_id":null,"created_at":"2016-12-22T04:55:00Z","guid":"15cde0f0","id":21,"name":"New Group !!","owner_id":null,"password":"583","personal":null,"updated_at":"2016-12-22T04:55:00Z"}```
+```
+{"business_id":null,"created_at":"2016-12-22T04:55:00Z","guid":"15cde0f0","id":21,"name":"New Group !!","owner_id":null,"password":"583","personal":null,"updated_at":"2016-12-22T04:55:00Z"}
+```
 
-###Update:
+### Update:
 
 Request:
 
-```curl -b cookies.txt -X PUT -H "Content-Type: application/json” -d '{"group":{"name":"Renaming Group"}}' localhost:3000/groups/15cde0f0.json```
+`curl -b cookies.txt -X PUT -H "Content-Type: application/json” -d '{"group":{"name":"Renaming Group"}}' localhost:3000/groups/15cde0f0.json`
 
 Response:
 
-```{"business_id":null,"created_at":"2016-12-22T04:55:00Z","guid":"15cde0f0","id":21,"name":"Renaming Group","owner_id":null,"password":"583","personal":null,"updated_at":"2016-12-22T05:06:25Z"}```
+```
+{"business_id":null,"created_at":"2016-12-22T04:55:00Z","guid":"15cde0f0","id":21,"name":"Renaming Group","owner_id":null,"password":"583","personal":null,"updated_at":"2016-12-22T05:06:25Z"}
+```
 
-###Join:
+### Join:
 
 Request:
 
-```curl -X POST -b cookies.txt -H "Content-Type: application/json" -d '{"user_id":3}' localhost:3000/groups/c4364efd/join.json```
+`curl -X POST -b cookies.txt -H "Content-Type: application/json" -d '{"user_id":3}' localhost:3000/groups/c4364efd/join.json`
 
 Response:
 
-```{"business_id":null,"created_at":"2016-12-22T04:47:57Z","guid":"c4364efd","id":20,"name":"Effertz Family \uf46a (demo)","owner_id":null,"password":"965","personal":null,"updated_at":"2016-12-22T04:47:57Z"}```
+```
+{"business_id":null,"created_at":"2016-12-22T04:47:57Z","guid":"c4364efd","id":20,"name":"Effertz Family \uf46a (demo)","owner_id":null,"password":"965","personal":null,"updated_at":"2016-12-22T04:47:57Z"}
+```
 
-###Invite:
+### Invite:
 
 Request:
 
-```curl -X POST -b cookies.txt -H "Content-Type: application/json" -d '{"email":"josh@joiaapp.com"}' localhost:3000/groups/c4364efd/invite.json```
+`curl -X POST -b cookies.txt -H "Content-Type: application/json" -d '{"email":"josh@joiaapp.com"}' localhost:3000/groups/c4364efd/invite.json`
 
 Response:
+
 204 No Content
 
-###Get (Unauthorized):
+### Get (Unauthorized):
 
 Request:
 
-```curl -H "Content-Type: application/json" localhost:3000/groups/c4364efd.json?password=965```
+`curl -H "Content-Type: application/json" localhost:3000/groups/c4364efd.json?password=965`
 
 Response:
 
-```{"business_id":null,"created_at":"2016-12-22T04:47:57Z","guid":"c4364efd","id":20,"name":"Effertz Family \uf46a (demo)","owner_id":null,"password":"965","personal":null,"updated_at":"2016-12-22T04:47:57Z"}```
+```
+{"business_id":null,"created_at":"2016-12-22T04:47:57Z","guid":"c4364efd","id":20,"name":"Effertz Family \uf46a (demo)","owner_id":null,"password":"965","personal":null,"updated_at":"2016-12-22T04:47:57Z"}
+```
 
-###Group Members:
+### Group Members:
 
 Request:
 
-```curl -b cookies.txt -H "Content-Type: application/json" localhost:3000/groups/c4364efd/members.json```
+`curl -b cookies.txt -H "Content-Type: application/json" localhost:3000/groups/c4364efd/members.json`
 
 Response:
 
-```[{user object}, etc.]```
+```
+[{user object}, etc.]
+```
 
-###Prompts:
+### Prompts:
 
 Get All (Unauthorized):
 
 Request:
 
-```curl -H "Content-Type: application/json" localhost:3000/prompts.json```
+`curl -H "Content-Type: application/json" localhost:3000/prompts.json`
 
 Response:
 
-```[{"business":null,"created_at":"2016-12-11T07:36:55Z","id":1,"personal":null,"phrase":"I laughed today when...","updated_at":"2016-12-11T07:36:55Z"}, etc.]```
+```
+[{"business":null,"created_at":"2016-12-11T07:36:55Z","id":1,"personal":null,"phrase":"I laughed today when...","updated_at":"2016-12-11T07:36:55Z"}, etc.]
+```
 
-##Responses:
+## Responses:
 
-###Publish:
+### Publish:
 
 Request:
 
-```curl -X POST -b cookies.txt -H "Content-Type: application/json" -d '{"response":{"text":"Response text", "prompt":"I felt happy when..."}}' localhost:3000/groups/c4364efd/responses.json```
+`curl -X POST -b cookies.txt -H "Content-Type: application/json" -d '{"response":{"text":"Response text", "prompt":"I felt happy when..."}}' localhost:3000/groups/c4364efd/responses.json`
 
 Response:
 
-```{"created_at":"2016-12-23T08:21:11Z","group_id":20,"id":252,"prompt":"I felt happy when...","prompt_id":null,"text":"Response text","updated_at":"2016-12-23T08:21:11Z","user_id":34}```
+```
+{"created_at":"2016-12-23T08:21:11Z","group_id":20,"id":252,"prompt":"I felt happy when...","prompt_id":null,"text":"Response text","updated_at":"2016-12-23T08:21:11Z","user_id":34}
+```
 
-##Mentions:
+## Mentions:
 
-###Publish:
+### Publish:
 
 Request:
 
-```curl -X POST  -b cookies.txt -H "Content-Type: application/json" -d '{"mention":{"response_id":252, "user_id":4}}' localhost:3000/groups/c4364efd/mentions.json```
+`curl -X POST  -b cookies.txt -H "Content-Type: application/json" -d '{"mention":{"response_id":252, "user_id":4}}' localhost:3000/groups/c4364efd/mentions.json`
+
 ⚠️ Note: The user_id in the request is the user that the mention is being made of, NOT the user that is writing.
 
 Response:
 
-```{"created_at":"2016-12-23T08:26:01Z","id":10,"response_id":252,"updated_at":"2016-12-23T08:26:01Z","user_id":4}```
+```
+{"created_at":"2016-12-23T08:26:01Z","id":10,"response_id":252,"updated_at":"2016-12-23T08:26:01Z","user_id":4}
+```
